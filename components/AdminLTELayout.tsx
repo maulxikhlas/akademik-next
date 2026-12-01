@@ -63,27 +63,42 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
             </a>
           </li>
           <li className="nav-item d-none d-sm-inline-block">
-            <Link href="/" className="nav-link">
+            <Link
+              href="/"
+              className={`nav-link ${pathname === "/" ? "active-top" : ""}`}
+            >
               Home
             </Link>
           </li>
           <li className="nav-item d-none d-sm-inline-block">
-            <Link href="/dashboard" className="nav-link">
+            <Link
+              href="/dashboard"
+              className={`nav-link ${pathname === "/dashboard" ? "active-top" : ""}`}
+            >
               Dashboard
             </Link>
           </li>
           <li className="nav-item d-none d-sm-inline-block">
-            <Link href="/mahasiswa" className="nav-link">
+            <Link
+              href="/mahasiswa"
+              className={`nav-link ${pathname === "/mahasiswa" ? "active-top" : ""}`}
+            >
               Mahasiswa
             </Link>
           </li>
           <li className="nav-item d-none d-sm-inline-block">
-            <Link href="/prodi" className="nav-link">
+            <Link
+              href="/prodi"
+              className={`nav-link ${pathname === "/prodi" ? "active-top" : ""}`}
+            >
               Prodi
             </Link>
           </li>
           <li className="nav-item d-none d-sm-inline-block">
-            <Link href="/nilai" className="nav-link">
+            <Link
+              href="/nilai"
+              className={`nav-link ${pathname === "/nilai" ? "active-top" : ""}`}
+            >
               Nilai
             </Link>
           </li>
@@ -93,14 +108,18 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
           {user ? (
             <>
               <li className="nav-item d-flex align-items-center">
-                <span className="nav-link text-muted font-weight-bold">
-                  <i className="fas fa-user-circle mr-1 text-primary" />
+                <span className="nav-link font-weight-bold">
+                  <i
+                    className="fas fa-user-circle mr-2"
+                    style={{ color: "var(--color-court-blue)" }}
+                  />
                   {user.nama} ({user.role})
                 </span>
               </li>
-              <li className="nav-item">
+              <li className="nav-item d-flex align-items-center">
                 <button
-                  className="btn btn-sm btn-outline-danger ml-2 my-1"
+                  type="button"
+                  className="btn btn-sm btn-outline-danger ml-2"
                   onClick={handleLogout}
                 >
                   <i className="fas fa-sign-out-alt mr-1" />
@@ -109,8 +128,8 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
               </li>
             </>
           ) : (
-            <li className="nav-item">
-              <Link href="/login" className="btn btn-sm btn-primary my-1">
+            <li className="nav-item d-flex align-items-center">
+              <Link href="/login" className="btn btn-sm btn-accent">
                 <i className="fas fa-sign-in-alt mr-1" />
                 Login
               </Link>
@@ -122,7 +141,10 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
       {/* 2. Sidebar Kiri */}
       <aside className="main-sidebar sidebar-dark-primary elevation-4">
         <Link href="/" className="brand-link">
-          <i className="fas fa-graduation-cap ml-3 mr-2 text-warning" />
+          <i
+            className="fas fa-graduation-cap ml-3 mr-2"
+            style={{ color: "var(--color-accent)" }}
+          />
           <span className="brand-text font-weight-bold">AkademikNext</span>
         </Link>
 
@@ -198,23 +220,32 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
               </li>
 
               {user ? (
-                <li className="nav-item mt-3 pt-2 border-top border-secondary">
+                <li
+                  className="nav-item mt-3 pt-2"
+                  style={{ borderTop: "1px solid rgba(255, 255, 255, 0.14)" }}
+                >
                   <a
                     href="#"
                     onClick={(e) => {
                       e.preventDefault();
                       handleLogout();
                     }}
-                    className="nav-link text-danger"
+                    className="nav-link nav-logout"
                   >
                     <i className="nav-icon fas fa-sign-out-alt" />
                     <p>Logout</p>
                   </a>
                 </li>
               ) : (
-                <li className="nav-item mt-3 pt-2 border-top border-secondary">
-                  <Link href="/login" className="nav-link text-info">
-                    <i className="nav-icon fas fa-sign-in-alt" />
+                <li
+                  className="nav-item mt-3 pt-2"
+                  style={{ borderTop: "1px solid rgba(255, 255, 255, 0.14)" }}
+                >
+                  <Link href="/login" className="nav-link">
+                    <i
+                      className="nav-icon fas fa-sign-in-alt"
+                      style={{ color: "var(--color-accent)" }}
+                    />
                     <p>Login</p>
                   </Link>
                 </li>

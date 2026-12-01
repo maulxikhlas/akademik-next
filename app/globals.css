@@ -26,6 +26,14 @@ body {
   background-color: var(--color-bg);
 }
 
+a {
+  color: var(--color-court-blue);
+}
+
+a:hover {
+  color: var(--color-court-blue-hover);
+}
+
 h1,
 h2,
 h3,
@@ -191,6 +199,10 @@ h4,
   letter-spacing: 0.03em;
 }
 
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fafbfd;
+}
+
 .table-hover tbody tr:hover {
   background-color: var(--color-court-blue-tint) !important;
 }
@@ -203,6 +215,11 @@ h4,
 }
 
 .form-control:focus {
+  border-color: var(--color-court-blue);
+  box-shadow: none;
+}
+
+.form-control:focus-visible {
   border-color: var(--color-court-blue);
   box-shadow: 0 0 0 3px rgba(28, 63, 143, 0.18);
 }
@@ -233,6 +250,11 @@ h4,
 
 .btn:active:not(:disabled) {
   transform: translateY(0);
+}
+
+.btn:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .btn:focus-visible {
@@ -299,6 +321,13 @@ h4,
 .badge-court-blue {
   background-color: var(--color-court-blue);
   color: #ffffff;
+  font-weight: 600;
+}
+
+/* Badge Non-Status (biru muda netral) */
+.badge-neutral-blue {
+  background-color: var(--color-court-blue-tint);
+  color: var(--color-court-blue);
   font-weight: 600;
 }
 

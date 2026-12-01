@@ -1,94 +1,173 @@
 import Link from "next/link";
 
-const stats = [
-  {
-    title: "Total Mahasiswa",
-    value: "120",
-    note: "Data mahasiswa terdaftar",
-    color: "text-indigo-700",
-  },
-  {
-    title: "Program Studi",
-    value: "3",
-    note: "Program studi aktif",
-    color: "text-indigo-700",
-  },
-  {
-    title: "Total Mata Kuliah",
-    value: "8",
-    note: "Mata kuliah semester ini",
-    color: "text-indigo-700",
-  },
-  {
-    title: "Status Akademik",
-    value: "Aktif",
-    note: "Periode akademik berjalan",
-    color: "text-emerald-700",
-  },
-];
-
 export default function Home() {
   return (
-    <main className="space-y-8">
-      <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-800 to-indigo-600 p-6 text-white shadow-sm sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-indigo-100">
-          Sistem Informasi Akademik
-        </p>
-        <h1 className="mt-3 text-2xl font-bold sm:text-3xl lg:text-4xl">
-          Selamat Datang di AkademikNext
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-indigo-50 sm:text-base">
-          Kelola informasi akademik melalui dashboard sederhana yang dibuat dengan Next.js, TypeScript, dan Tailwind CSS.
-        </p>
-        <Link
-          href="/students"
-          className="mt-6 inline-flex rounded-lg bg-white px-5 py-3 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-50"
-        >
-          Lihat Data Mahasiswa
-        </Link>
-      </section>
-
-      <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">Ringkasan Akademik</h2>
-          <p className="mt-1 text-sm text-slate-500">Informasi singkat aplikasi.</p>
-        </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md"
-            >
-              <p className="text-sm font-medium text-slate-500">{item.title}</p>
-              <p className={`mt-3 text-3xl font-bold ${item.color}`}>{item.value}</p>
-              <p className="mt-2 text-sm text-slate-500">{item.note}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <article className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">Informasi Akademik</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            Halaman ini menjadi pusat ringkasan data mahasiswa dan informasi akademik.
-          </p>
-        </article>
-        <article className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">Akses Cepat</h2>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/students" className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-800">
-              Data Mahasiswa
-            </Link>
-            <Link href="/courses" className="rounded-lg bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-800 transition hover:bg-indigo-100">
-              Mata Kuliah
-            </Link>
-            <Link href="/profile" className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
-              Profil Aplikasi
-            </Link>
+    <>
+      {/* Content Header */}
+      <div className="content-header">
+        <div className="container-fluid">
+          <div className="row mb-2">
+            <div className="col-sm-6">
+              <h1 className="m-0 font-weight-bold">
+                <i className="fas fa-home mr-2 text-primary" />
+                Sistem Informasi Akademik
+              </h1>
+            </div>
+            <div className="col-sm-6">
+              <ol className="breadcrumb float-sm-right">
+                <li className="breadcrumb-item active">Home</li>
+              </ol>
+            </div>
           </div>
-        </article>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <section className="content">
+        <div className="container-fluid">
+          {/* Welcome Banner */}
+          <div className="callout callout-info elevation-1">
+            <h5>
+              <i className="fas fa-info-circle mr-1" /> Selamat Datang di AkademikNext!
+            </h5>
+            <p className="mb-0">
+              Sistem Informasi Akademik berbasis web terintegrasi dengan template AdminLTE v3.
+              Kelola data mahasiswa, program studi, nilai, dan pengguna sistem dengan mudah.
+            </p>
+          </div>
+
+          {/* Small Boxes (Statistik) */}
+          <div className="row">
+            <div className="col-lg-3 col-6">
+              <div className="small-box bg-info">
+                <div className="inner">
+                  <h3>120</h3>
+                  <p>Total Mahasiswa</p>
+                </div>
+                <div className="icon">
+                  <i className="fas fa-user-graduate" />
+                </div>
+                <Link href="/mahasiswa" className="small-box-footer">
+                  Lihat Data <i className="fas fa-arrow-circle-right ml-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="col-lg-3 col-6">
+              <div className="small-box bg-success">
+                <div className="inner">
+                  <h3>3</h3>
+                  <p>Program Studi</p>
+                </div>
+                <div className="icon">
+                  <i className="fas fa-university" />
+                </div>
+                <Link href="/prodi" className="small-box-footer">
+                  Lihat Data <i className="fas fa-arrow-circle-right ml-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="col-lg-3 col-6">
+              <div className="small-box bg-warning">
+                <div className="inner">
+                  <h3>8</h3>
+                  <p>Total Mata Kuliah</p>
+                </div>
+                <div className="icon">
+                  <i className="fas fa-book-open" />
+                </div>
+                <Link href="/courses" className="small-box-footer">
+                  Lihat Data <i className="fas fa-arrow-circle-right ml-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="col-lg-3 col-6">
+              <div className="small-box bg-danger">
+                <div className="inner">
+                  <h3>Aktif</h3>
+                  <p>Status Akademik</p>
+                </div>
+                <div className="icon">
+                  <i className="fas fa-check-circle" />
+                </div>
+                <Link href="/nilai" className="small-box-footer">
+                  Lihat Nilai <i className="fas fa-arrow-circle-right ml-1" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Cards Baris Bawah */}
+          <div className="row">
+            <div className="col-md-6">
+              <div className="card card-primary card-outline">
+                <div className="card-header">
+                  <h3 className="card-title font-weight-bold">
+                    <i className="fas fa-university mr-2 text-primary" />
+                    Informasi Akademik
+                  </h3>
+                </div>
+                <div className="card-body">
+                  <p>
+                    Portal akademik ini menyediakan layanan informasi perkuliahan, pengelolaan kurikulum,
+                    rekapitulasi nilai, serta pendataan program studi secara tersentralisasi.
+                  </p>
+                  <ul className="list-unstyled mb-0">
+                    <li className="mb-2">
+                      <i className="fas fa-check text-success mr-2" />
+                      Manajemen data mahasiswa &amp; program studi lengkap (CRUD).
+                    </li>
+                    <li className="mb-2">
+                      <i className="fas fa-check text-success mr-2" />
+                      Perhitungan nilai akhir (Tugas, UTS, UAS) secara otomatis.
+                    </li>
+                    <li>
+                      <i className="fas fa-check text-success mr-2" />
+                      Panel administrasi berbasis autentikasi aman.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-md-6">
+              <div className="card card-secondary card-outline">
+                <div className="card-header">
+                  <h3 className="card-title font-weight-bold">
+                    <i className="fas fa-bolt mr-2 text-warning" />
+                    Akses Cepat
+                  </h3>
+                </div>
+                <div className="card-body">
+                  <p>Pilih menu navigasi untuk mengelola data sistem:</p>
+                  <div className="d-flex flex-wrap">
+                    <Link href="/mahasiswa" className="btn btn-primary mr-2 mb-2">
+                      <i className="fas fa-user-graduate mr-1" /> Mahasiswa (CRUD)
+                    </Link>
+                    <Link href="/prodi" className="btn btn-success mr-2 mb-2">
+                      <i className="fas fa-university mr-1" /> Program Studi (CRUD)
+                    </Link>
+                    <Link href="/nilai" className="btn btn-warning mr-2 mb-2">
+                      <i className="fas fa-clipboard-list mr-1" /> Nilai Mahasiswa
+                    </Link>
+                    <Link href="/courses" className="btn btn-info mr-2 mb-2">
+                      <i className="fas fa-book mr-1" /> Mata Kuliah
+                    </Link>
+                    <Link href="/students" className="btn btn-secondary mr-2 mb-2">
+                      <i className="fas fa-table mr-1" /> Daftar Mahasiswa
+                    </Link>
+                    <Link href="/profile" className="btn btn-outline-dark mb-2">
+                      <i className="fas fa-id-card mr-1" /> Profil Pengembang
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-    </main>
+    </>
   );
 }

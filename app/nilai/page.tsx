@@ -1,6 +1,5 @@
-﻿// app/nilai/page.tsx
+import Link from "next/link";
 
-// Poin 7: Buat file Datatype Nilai (di sini kita gabungkan interfacenya agar praktis)
 interface Nilai {
   tahun: string;
   nim: string;
@@ -10,14 +9,13 @@ interface Nilai {
   uas: number;
 }
 
-// Data dummy untuk diuji coba
 const daftarNilai: Nilai[] = [
   {
     tahun: "2026",
     nim: "258320711008",
     nama: "Muhammad Maulana Ikhlas",
     tugas: 90,
-    uts: 85,
+    uts: 95,
     uas: 95,
   },
   {
@@ -36,7 +34,6 @@ const daftarNilai: Nilai[] = [
     uts: 85,
     uas: 95,
   },
-
   {
     tahun: "2026",
     nim: "IF24001",
@@ -68,78 +65,114 @@ const daftarNilai: Nilai[] = [
     tugas: 95,
     uts: 92,
     uas: 90,
-  }
+  },
 ];
 
 export default function NilaiPage() {
   return (
-    <main className="space-y-6">
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Data Nilai Mahasiswa</h1>
-          <p className="mt-2 text-sm text-slate-500">Rekapitulasi perhitungan nilai akhir.</p>
+    <>
+      {/* Content Header */}
+      <div className="content-header">
+        <div className="container-fluid">
+          <div className="row mb-2">
+            <div className="col-sm-6">
+              <h1 className="m-0 font-weight-bold">
+                <i className="fas fa-clipboard-list mr-2 text-warning" />
+                Data Nilai Mahasiswa
+              </h1>
+            </div>
+            <div className="col-sm-6">
+              <ol className="breadcrumb float-sm-right">
+                <li className="breadcrumb-item">
+                  <Link href="/">Home</Link>
+                </li>
+                <li className="breadcrumb-item active">Nilai</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <section className="content">
+        <div className="container-fluid">
+          <div className="card card-warning card-outline">
+            <div className="card-header">
+              <h3 className="card-title font-weight-bold">
+                <i className="fas fa-calculator mr-1" />
+                Rekapitulasi Nilai Akhir Mahasiswa
+              </h3>
+              <div className="card-tools">
+                <span className="badge badge-warning">
+                  Total: {daftarNilai.length} Mahasiswa
+                </span>
+              </div>
+            </div>
+
+            <div className="card-body p-0">
+              <div className="table-responsive">
+                <table className="table table-bordered table-striped table-hover mb-0">
+                  <thead className="thead-light">
+                    <tr>
+                      <th style={{ width: "80px" }} className="text-center">Tahun</th>
+                      <th style={{ width: "130px" }}>NIM</th>
+                      <th>Nama Mahasiswa</th>
+                      <th style={{ width: "90px" }} className="text-center">Tugas</th>
+                      <th style={{ width: "90px" }} className="text-center">UTS</th>
+                      <th style={{ width: "90px" }} className="text-center">UAS</th>
+                      <th style={{ width: "120px" }} className="text-center">Nilai Akhir</th>
+                      <th style={{ width: "160px" }} className="text-center">Keterangan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {daftarNilai.map((data, index) => {
+                      const nilaiAkhir = 0.2 * data.tugas + 0.35 * data.uts + 0.45 * data.uas;
+
+                      let keterangan = "";
+                      let badgeClass = "";
+
+                      if (nilaiAkhir >= 85) {
+                        keterangan = "Terpuji";
+                        badgeClass = "badge-success";
+                      } else if (nilaiAkhir >= 65) {
+                        keterangan = "Sangat Memuaskan";
+                        badgeClass = "badge-info";
+                      } else {
+                        keterangan = "Ulang Lagi";
+                        badgeClass = "badge-danger";
+                      }
+
+                      return (
+                        <tr key={index}>
+                          <td className="text-center text-muted">{data.tahun}</td>
+                          <td className="font-weight-bold">{data.nim}</td>
+                          <td>{data.nama}</td>
+                          <td className="text-center">{data.tugas}</td>
+                          <td className="text-center">{data.uts}</td>
+                          <td className="text-center">{data.uas}</td>
+                          <td className="text-center font-weight-bold text-dark" style={{ fontSize: "1.05rem" }}>
+                            {nilaiAkhir.toFixed(2)}
+                          </td>
+                          <td className="text-center">
+                            <span className={`badge ${badgeClass} px-2 py-1`}>
+                              {keterangan}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="card-footer text-muted text-sm">
+              <i className="fas fa-info-circle mr-1" />
+              Formula Nilai Akhir = 20% Tugas + 35% UTS + 45% UAS.
+            </div>
+          </div>
         </div>
       </section>
-
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="min-w-[900px] w-full text-left text-sm">
-            <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
-              <tr>
-                <th className="px-5 py-4">Tahun</th>
-                <th className="px-5 py-4">NIM</th>
-                <th className="px-5 py-4">Nama</th>
-                <th className="px-5 py-4">Tugas</th>
-                <th className="px-5 py-4">UTS</th>
-                <th className="px-5 py-4">UAS</th>
-                {/* Poin 8: Kolom Nilai Akhir dan Keterangan di paling kanan */}
-                <th className="px-5 py-4">Nilai Akhir</th>
-                <th className="px-5 py-4">Keterangan</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {daftarNilai.map((data, index) => {
-                // Poin 9: Rumus Nilai Akhir
-                const nilaiAkhir = (0.20 * data.tugas) + (0.35 * data.uts) + (0.45 * data.uas);
-
-                // Poin 10: Logika Keterangan
-                let keterangan = "";
-                let styleKeterangan = "";
-
-                if (nilaiAkhir >= 85) {
-                  keterangan = "Terpuji";
-                  styleKeterangan = "bg-green-100 text-green-800";
-                } else if (nilaiAkhir >= 65) {
-                  keterangan = "Sangat Memuaskan";
-                  styleKeterangan = "bg-indigo-100 text-indigo-800";
-                } else {
-                  keterangan = "Ulang Lagi";
-                  styleKeterangan = "bg-red-100 text-red-800";
-                }
-
-                return (
-                  <tr key={index} className="transition hover:bg-indigo-50">
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-700">{data.tahun}</td>
-                    <td className="whitespace-nowrap px-5 py-4 font-medium text-slate-900">{data.nim}</td>
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-800">{data.nama}</td>
-                    <td className="px-5 py-4 text-slate-700">{data.tugas}</td>
-                    <td className="px-5 py-4 text-slate-700">{data.uts}</td>
-                    <td className="px-5 py-4 text-slate-700">{data.uas}</td>
-                    <td className="px-5 py-4 font-bold text-slate-900">
-                      {nilaiAkhir.toFixed(2)}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${styleKeterangan}`}>
-                        {keterangan}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
+    </>
   );
 }

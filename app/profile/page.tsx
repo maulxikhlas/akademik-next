@@ -1,39 +1,87 @@
+import Link from "next/link";
+
 export default function ProfilePage() {
   return (
-    <main className="mx-auto max-w-2xl rounded-xl border border-slate-200 border-t-4 border-t-indigo-700 bg-white p-8 shadow-sm">
-      <div className="mb-8 flex items-center gap-4">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-indigo-700 text-xl font-bold text-white">
-          MMI
+    <>
+      {/* Content Header */}
+      <div className="content-header">
+        <div className="container-fluid">
+          <div className="row mb-2">
+            <div className="col-sm-6">
+              <h1 className="m-0 font-weight-bold">
+                <i className="fas fa-id-card mr-2 text-primary" />
+                Profil Mahasiswa
+              </h1>
+            </div>
+            <div className="col-sm-6">
+              <ol className="breadcrumb float-sm-right">
+                <li className="breadcrumb-item">
+                  <Link href="/">Home</Link>
+                </li>
+                <li className="breadcrumb-item active">Profil</li>
+              </ol>
+            </div>
+          </div>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Profil Mahasiswa
-        </h1>
       </div>
 
-      <div className="space-y-4">
-        <div className="border-b border-slate-200 pb-3">
-          <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Nama Lengkap
-          </span>
-          <p className="mt-1 text-lg font-medium text-slate-900">
-            Muhammad Maulana Ikhlas
-          </p>
+      {/* Main Content */}
+      <section className="content">
+        <div className="container-fluid">
+          <div className="row justify-content-center">
+            <div className="col-md-6 col-lg-5">
+              {/* Profile Card */}
+              <div className="card card-primary card-outline">
+                <div className="card-body box-profile text-center">
+                  <div
+                    className="profile-user-img img-fluid img-circle bg-primary d-flex align-items-center justify-content-center mx-auto text-white font-weight-bold elevation-2 mb-3"
+                    style={{ width: "90px", height: "90px", fontSize: "2rem" }}
+                  >
+                    MMI
+                  </div>
+
+                  <h3 className="profile-username font-weight-bold">
+                    Muhammad Maulana Ikhlas
+                  </h3>
+
+                  <p className="text-muted">Mahasiswa Aktif</p>
+
+                  <ul className="list-group list-group-unbordered my-3 text-left">
+                    <li className="list-group-item">
+                      <b>NIM</b>
+                      <span className="float-right font-weight-bold text-primary">
+                        258320711008
+                      </span>
+                    </li>
+                    <li className="list-group-item">
+                      <b>Program Studi</b>
+                      <span className="float-right font-weight-bold text-info">
+                        Pendidikan Teknologi Informasi
+                      </span>
+                    </li>
+                    <li className="list-group-item">
+                      <b>Jenjang</b>
+                      <span className="float-right badge badge-success">
+                        S1
+                      </span>
+                    </li>
+                    <li className="list-group-item">
+                      <b>Status Akademik</b>
+                      <span className="float-right badge badge-primary">
+                        Aktif
+                      </span>
+                    </li>
+                  </ul>
+
+                  <Link href="/dashboard" className="btn btn-primary btn-block">
+                    <i className="fas fa-tachometer-alt mr-1" /> Masuk ke Dashboard
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="border-b border-slate-200 pb-3">
-          <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
-            NIM
-          </span>
-          <p className="mt-1 text-lg font-medium text-slate-900">258320711008</p>
-        </div>
-        <div>
-          <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Program Studi
-          </span>
-          <p className="mt-1 text-lg font-medium text-slate-900">
-            Pendidikan Teknologi Informasi
-          </p>
-        </div>
-      </div>
-    </main>
+      </section>
+    </>
   );
 }

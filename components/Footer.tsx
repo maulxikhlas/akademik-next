@@ -1,7 +1,7 @@
+"use client";
+
+// Komponen Footer Tailwind lama telah digantikan oleh AdminLTELayout.
+// File ini dipertahankan agar kompatibilitas import tetap aman.
 export default function Footer() {
-  return (
-    <footer className="mt-auto bg-gray-900 px-6 py-5 text-center text-sm text-white">
-      <p>&copy; 2026 AkademikNext. Sistem Informasi Akademik.</p>
-    </footer>
-  );
+  return null;
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface Mahasiswa {
   nim: string;
   nama: string;
@@ -68,70 +70,115 @@ const daftarMahasiswa: Mahasiswa[] = [
 
 export default function StudentsPage() {
   return (
-    <main className="space-y-6">
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Sistem Informasi Akademik - Data Mahasiswa</h1>
-          <p className="mt-2 text-sm text-slate-500">Daftar mahasiswa yang terdaftar pada aplikasi.</p>
+    <>
+      {/* Content Header */}
+      <div className="content-header">
+        <div className="container-fluid">
+          <div className="row mb-2">
+            <div className="col-sm-6">
+              <h1 className="m-0 font-weight-bold">
+                <i className="fas fa-users mr-2 text-primary" />
+                Daftar Mahasiswa Terdaftar
+              </h1>
+            </div>
+            <div className="col-sm-6">
+              <ol className="breadcrumb float-sm-right">
+                <li className="breadcrumb-item">
+                  <Link href="/">Home</Link>
+                </li>
+                <li className="breadcrumb-item active">Students</li>
+              </ol>
+            </div>
+          </div>
         </div>
-        <p className="rounded-lg bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-800">
-          Total: {daftarMahasiswa.length} mahasiswa
-        </p>
-      </section>
+      </div>
 
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="min-w-[900px] w-full text-left text-sm">
-            <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
-              <tr>
-                <th className="px-5 py-4">NIM</th>
-                <th className="px-5 py-4">Nama</th>
-                <th className="px-5 py-4">Program Studi</th>
-                <th className="px-5 py-4">Semester</th>
-                <th className="px-5 py-4">IPK</th>
-                <th className="px-5 py-4">Jenis Kelamin</th>
-                <th className="px-5 py-4">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {daftarMahasiswa.map((mhs) => (
-                <tr key={mhs.nim} className="transition hover:bg-indigo-50">
-                  <td className="whitespace-nowrap px-5 py-4 font-medium text-slate-900">{mhs.nim}</td>
-                  <td className="whitespace-nowrap px-5 py-4 text-slate-800">{mhs.nama}</td>
-                  <td className="px-5 py-4 text-slate-700">{mhs.programStudi}</td>
-                  <td className="px-5 py-4 text-slate-700">{mhs.semester}</td>
-                  <td className="px-5 py-4">
-                    <span className={
-                      mhs.ipk >= 3.75 ? "rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800" :
-                      mhs.ipk >= 3.50 ? "rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800" :
-                      "rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800"
-                    }>
-                      {mhs.ipk.toFixed(2)}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4">
-                    <span className={
-                      mhs.jenisKelamin.toLowerCase() === "laki-laki" ? "rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800" :
-                      "rounded-full bg-pink-100 px-3 py-1 text-xs font-semibold text-pink-800"
-                    }>
-                      {mhs.jenisKelamin}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4">
-                    <span className={
-                      mhs.ipk >= 3.50 ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800" :
-                      "rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800"
-                    }>
-                      {mhs.ipk >= 3.50 ? "Memenuhi" : "Perlu Peningkatan"}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* Main Content */}
+      <section className="content">
+        <div className="container-fluid">
+          <div className="card card-primary card-outline">
+            <div className="card-header">
+              <h3 className="card-title font-weight-bold">
+                <i className="fas fa-table mr-1" />
+                Data Mahasiswa (Akademik)
+              </h3>
+              <div className="card-tools">
+                <span className="badge badge-primary">
+                  Total: {daftarMahasiswa.length} Mahasiswa
+                </span>
+              </div>
+            </div>
+
+            <div className="card-body p-0">
+              <div className="table-responsive">
+                <table className="table table-bordered table-striped table-hover mb-0">
+                  <thead className="thead-light">
+                    <tr>
+                      <th style={{ width: "130px" }}>NIM</th>
+                      <th>Nama Mahasiswa</th>
+                      <th>Program Studi</th>
+                      <th style={{ width: "90px" }} className="text-center">Semester</th>
+                      <th style={{ width: "100px" }} className="text-center">IPK</th>
+                      <th style={{ width: "130px" }} className="text-center">Jenis Kelamin</th>
+                      <th style={{ width: "150px" }} className="text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {daftarMahasiswa.map((mhs) => (
+                      <tr key={mhs.nim}>
+                        <td className="font-weight-bold">{mhs.nim}</td>
+                        <td>{mhs.nama}</td>
+                        <td>
+                          <span className="badge badge-info">{mhs.programStudi}</span>
+                        </td>
+                        <td className="text-center">{mhs.semester}</td>
+                        <td className="text-center font-weight-bold">
+                          <span
+                            className={`badge ${
+                              mhs.ipk >= 3.75
+                                ? "badge-success"
+                                : mhs.ipk >= 3.50
+                                ? "badge-info"
+                                : "badge-warning"
+                            } px-2 py-1`}
+                          >
+                            {mhs.ipk.toFixed(2)}
+                          </span>
+                        </td>
+                        <td className="text-center">
+                          <span
+                            className={`badge ${
+                              mhs.jenisKelamin.toLowerCase() === "laki-laki"
+                                ? "badge-primary"
+                                : "badge-danger"
+                            }`}
+                          >
+                            {mhs.jenisKelamin}
+                          </span>
+                        </td>
+                        <td className="text-center">
+                          <span
+                            className={`badge ${
+                              mhs.ipk >= 3.50 ? "badge-success" : "badge-danger"
+                            }`}
+                          >
+                            {mhs.ipk >= 3.50 ? "Memenuhi" : "Perlu Peningkatan"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="card-footer text-muted text-sm">
+              <i className="fas fa-info-circle mr-1" />
+              Menampilkan {daftarMahasiswa.length} data mahasiswa terdaftar.
+            </div>
+          </div>
         </div>
       </section>
-      <p className="text-xs text-slate-500">Geser tabel ke samping jika dibuka pada layar kecil.</p>
-    </main>
+    </>
   );
 }

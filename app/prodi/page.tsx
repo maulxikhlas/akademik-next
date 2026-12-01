@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type Prodi = {
   id: number;
@@ -17,24 +18,29 @@ const initialForm = {
   deskripsi: "",
 };
 
-const inputClass =
-  "rounded-lg border border-slate-300 bg-white p-3 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500";
-
 export default function ProdiPage() {
   const [data, setData] = useState<Prodi[]>([]);
   const [form, setForm] = useState(initialForm);
   const [editId, setEditId] = useState<number | null>(null);
-  const [pesan, setPesan] = useState("");
+  const [pesan, setPesan] = useState<{ teks: string; tipe: string }>({ teks: "", tipe: "" });
+  const [loading, setLoading] = useState(false);
 
   // READ
   async function loadData() {
-    const response = await fetch("/api/prodi");
-    const result = await response.json();
+    setLoading(true);
+    try {
+      const response = await fetch("/api/prodi");
+      const result = await response.json();
 
-    if (response.ok) {
-      setData(result);
-    } else {
-      setPesan(result.message || "Gagal mengambil data");
+      if (response.ok) {
+        setData(result);
+      } else {
+        setPesan({ teks: result.message || "Gagal mengambil data", tipe: "danger" });
+      }
+    } catch {
+      setPesan({ teks: "Gagal terhubung ke server", tipe: "danger" });
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -49,11 +55,11 @@ export default function ProdiPage() {
         if (response.ok) {
           setData(result);
         } else {
-          setPesan(result.message || "Gagal mengambil data");
+          setPesan({ teks: result.message || "Gagal mengambil data", tipe: "danger" });
         }
       })
       .catch(() => {
-        if (!batal) setPesan("Gagal terhubung ke server");
+        if (!batal) setPesan({ teks: "Gagal terhubung ke server", tipe: "danger" });
       });
 
     return () => {
@@ -61,7 +67,7 @@ export default function ProdiPage() {
     };
   }, []);
 
-  // CREATE dan UPDATE
+  // CREATE & UPDATE
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -70,22 +76,22 @@ export default function ProdiPage() {
 
     const response = await fetch(url, {
       method,
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
 
     const result = await response.json();
 
     if (response.ok) {
-      setPesan(result.message);
+      setPesan({ teks: result.message || "Operasi berhasil", tipe: "success" });
       setForm(initialForm);
       setEditId(null);
       loadData();
     } else {
-      setPesan(result.message || "Operasi gagal");
+      setPesan({ teks: result.message || "Operasi gagal", tipe: "danger" });
     }
+
+    setTimeout(() => setPesan({ teks: "", tipe: "" }), 4000);
   }
 
   // EDIT
@@ -97,12 +103,13 @@ export default function ProdiPage() {
       deskripsi: item.deskripsi ?? "",
     });
     setEditId(item.id);
-    setPesan("");
+    setPesan({ teks: "", tipe: "" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // DELETE
-  async function handleDelete(id: number) {
-    const yakin = confirm("Yakin ingin menghapus data ini?");
+  async function handleDelete(id: number, nama: string) {
+    const yakin = confirm(`Yakin ingin menghapus program studi "${nama}"?`);
     if (!yakin) return;
 
     const response = await fetch(`/api/prodi/${id}`, {
@@ -110,162 +117,229 @@ export default function ProdiPage() {
     });
 
     const result = await response.json();
-    setPesan(result.message);
-    loadData();
+    if (response.ok) {
+      setPesan({ teks: result.message || "Data berhasil dihapus", tipe: "success" });
+      loadData();
+    } else {
+      setPesan({ teks: result.message || "Gagal menghapus data", tipe: "danger" });
+    }
+
+    setTimeout(() => setPesan({ teks: "", tipe: "" }), 4000);
   }
 
   return (
-    <main className="space-y-6">
-      <div>
-        <p className="text-sm font-semibold text-indigo-700 dark:text-indigo-400">AKADEMIK</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
-          Manajemen Data Program Studi
-        </h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Tambah, ubah, dan hapus data program studi.
-        </p>
+    <>
+      {/* Content Header */}
+      <div className="content-header">
+        <div className="container-fluid">
+          <div className="row mb-2">
+            <div className="col-sm-6">
+              <h1 className="m-0 font-weight-bold">
+                <i className="fas fa-university mr-2 text-success" />
+                Manajemen Data Program Studi
+              </h1>
+            </div>
+            <div className="col-sm-6">
+              <ol className="breadcrumb float-sm-right">
+                <li className="breadcrumb-item">
+                  <Link href="/">Home</Link>
+                </li>
+                <li className="breadcrumb-item active">Prodi</li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {pesan && (
-        <div className="rounded-lg bg-indigo-50 p-3 text-sm font-medium text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300">
-          {pesan}
-        </div>
-      )}
-
-      {/* FORM PRODI */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-5 text-xl font-semibold text-slate-900 dark:text-slate-100">
-          {editId ? "Edit Program Studi" : "Tambah Program Studi"}
-        </h2>
-
-        <form onSubmit={handleSubmit}>
-          <div className="grid gap-4 md:grid-cols-2">
-            <input
-              type="text"
-              placeholder="Kode Prodi (maks. 6 karakter)"
-              maxLength={6}
-              value={form.kode}
-              onChange={(e) => setForm({ ...form, kode: e.target.value })}
-              className={inputClass}
-              required
-            />
-
-            <input
-              type="text"
-              placeholder="Nama Program Studi"
-              maxLength={50}
-              value={form.nama_prodi}
-              onChange={(e) => setForm({ ...form, nama_prodi: e.target.value })}
-              className={inputClass}
-              required
-            />
-
-            <select
-              value={form.jenjang}
-              onChange={(e) => setForm({ ...form, jenjang: e.target.value })}
-              className={inputClass}
-              required
-            >
-              <option value="D3">D3</option>
-              <option value="S1">S1</option>
-              <option value="S2">S2</option>
-              <option value="S3">S3</option>
-            </select>
-
-            <textarea
-              placeholder="Deskripsi (opsional)"
-              rows={3}
-              value={form.deskripsi}
-              onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-              className={`${inputClass} md:col-span-2`}
-            />
-          </div>
-
-          <div className="mt-5 flex gap-3">
-            <button
-              type="submit"
-              className="rounded-lg bg-indigo-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500"
-            >
-              {editId ? "Update Data" : "Simpan Data"}
-            </button>
-
-            {editId && (
+      {/* Main Content */}
+      <section className="content">
+        <div className="container-fluid">
+          {/* Notifikasi Alert */}
+          {pesan.teks && (
+            <div className={`alert alert-${pesan.tipe} alert-dismissible fade show`} role="alert">
+              <i className={`fas fa-${pesan.tipe === "success" ? "check-circle" : "exclamation-triangle"} mr-2`} />
+              {pesan.teks}
               <button
                 type="button"
-                onClick={() => {
-                  setForm(initialForm);
-                  setEditId(null);
-                }}
-                className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="close"
+                onClick={() => setPesan({ teks: "", tipe: "" })}
               >
-                Batal
+                <span>&times;</span>
               </button>
-            )}
-          </div>
-        </form>
-      </section>
+            </div>
+          )}
 
-      {/* TABEL PRODI */}
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[800px] text-left text-sm">
-            <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              <tr>
-                <th className="px-5 py-4">No</th>
-                <th className="px-5 py-4">Kode</th>
-                <th className="px-5 py-4">Nama Program Studi</th>
-                <th className="px-5 py-4">Jenjang</th>
-                <th className="px-5 py-4">Deskripsi</th>
-                <th className="px-5 py-4">Aksi</th>
-              </tr>
-            </thead>
+          {/* Form Card */}
+          <div className={`card ${editId ? "card-warning" : "card-success"}`}>
+            <div className="card-header">
+              <h3 className="card-title font-weight-bold">
+                <i className={`fas fa-${editId ? "edit" : "plus-circle"} mr-1`} />
+                {editId ? "Edit Program Studi" : "Tambah Program Studi Baru"}
+              </h3>
+            </div>
 
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {data.map((item, index) => (
-                <tr
-                  key={item.id}
-                  className="transition hover:bg-indigo-50 dark:hover:bg-slate-800/60"
+            <form onSubmit={handleSubmit}>
+              <div className="card-body">
+                <div className="row">
+                  <div className="col-md-4 form-group">
+                    <label>Kode Prodi (maks. 6 karakter)</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Contoh: PTI"
+                      maxLength={6}
+                      value={form.kode}
+                      onChange={(e) => setForm({ ...form, kode: e.target.value })}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-5 form-group">
+                    <label>Nama Program Studi</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Contoh: Pendidikan Teknologi Informasi"
+                      maxLength={50}
+                      value={form.nama_prodi}
+                      onChange={(e) => setForm({ ...form, nama_prodi: e.target.value })}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-3 form-group">
+                    <label>Jenjang</label>
+                    <select
+                      className="form-control"
+                      value={form.jenjang}
+                      onChange={(e) => setForm({ ...form, jenjang: e.target.value })}
+                      required
+                    >
+                      <option value="D3">D3</option>
+                      <option value="S1">S1</option>
+                      <option value="S2">S2</option>
+                      <option value="S3">S3</option>
+                    </select>
+                  </div>
+
+                  <div className="col-md-12 form-group">
+                    <label>Deskripsi (Opsional)</label>
+                    <textarea
+                      className="form-control"
+                      rows={3}
+                      placeholder="Keterangan singkat mengenai program studi..."
+                      value={form.deskripsi}
+                      onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="card-footer">
+                <button
+                  type="submit"
+                  className={`btn ${editId ? "btn-warning" : "btn-success"} mr-2`}
                 >
-                  <td className="px-5 py-4 text-slate-700 dark:text-slate-300">{index + 1}</td>
-                  <td className="whitespace-nowrap px-5 py-4 font-medium text-slate-900 dark:text-slate-100">{item.kode}</td>
-                  <td className="whitespace-nowrap px-5 py-4 text-slate-800 dark:text-slate-200">{item.nama_prodi}</td>
-                  <td className="px-5 py-4">
-                    <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300">
-                      {item.jenjang}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 text-slate-700 dark:text-slate-300">{item.deskripsi || "-"}</td>
-                  <td className="px-5 py-4">
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => handleEdit(item)}
-                        className="rounded-lg bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(item.id)}
-                        className="rounded-lg bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-800 transition hover:bg-red-200 dark:bg-red-500/15 dark:text-red-300 dark:hover:bg-red-500/25"
-                      >
-                        Hapus
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                  <i className="fas fa-save mr-1" />
+                  {editId ? "Update Data" : "Simpan Data"}
+                </button>
 
-              {data.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="p-5 text-center text-slate-500 dark:text-slate-400">
-                    Belum ada data program studi
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                {editId && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => {
+                      setForm(initialForm);
+                      setEditId(null);
+                    }}
+                  >
+                    <i className="fas fa-times mr-1" />
+                    Batal
+                  </button>
+                )}
+              </div>
+            </form>
+          </div>
+
+          {/* Table Card */}
+          <div className="card card-outline card-success">
+            <div className="card-header">
+              <h3 className="card-title font-weight-bold">
+                <i className="fas fa-list mr-1" />
+                Daftar Program Studi
+              </h3>
+              <div className="card-tools">
+                <span className="badge badge-success">
+                  Total: {data.length} Prodi
+                </span>
+              </div>
+            </div>
+
+            <div className="card-body p-0">
+              <div className="table-responsive">
+                <table className="table table-bordered table-striped table-hover mb-0">
+                  <thead className="thead-light">
+                    <tr>
+                      <th style={{ width: "50px" }} className="text-center">No</th>
+                      <th style={{ width: "100px" }}>Kode</th>
+                      <th>Nama Program Studi</th>
+                      <th style={{ width: "100px" }} className="text-center">Jenjang</th>
+                      <th>Deskripsi</th>
+                      <th style={{ width: "160px" }} className="text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {loading && data.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="text-center py-4">
+                          <i className="fas fa-spinner fa-spin mr-2" />
+                          Memuat data program studi...
+                        </td>
+                      </tr>
+                    ) : data.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="text-center py-4 text-muted">
+                          Belum ada data program studi.
+                        </td>
+                      </tr>
+                    ) : (
+                      data.map((item, index) => (
+                        <tr key={item.id}>
+                          <td className="text-center">{index + 1}</td>
+                          <td className="font-weight-bold text-primary">{item.kode}</td>
+                          <td>{item.nama_prodi}</td>
+                          <td className="text-center">
+                            <span className="badge badge-success px-2 py-1">
+                              {item.jenjang}
+                            </span>
+                          </td>
+                          <td className="text-muted">{item.deskripsi || "-"}</td>
+                          <td className="text-center">
+                            <button
+                              onClick={() => handleEdit(item)}
+                              className="btn btn-warning btn-sm mr-1"
+                              title="Edit Prodi"
+                            >
+                              <i className="fas fa-edit mr-1" /> Edit
+                            </button>
+                            <button
+                              onClick={() => handleDelete(item.id, item.nama_prodi)}
+                              className="btn btn-danger btn-sm"
+                              title="Hapus Prodi"
+                            >
+                              <i className="fas fa-trash mr-1" /> Hapus
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }
-

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type Course = {
   code: string;
   name: string;
@@ -28,37 +30,81 @@ const courses: Course[] = [
 
 export default function CoursesPage() {
   return (
-    <main className="space-y-6">
-      <div>
-        <p className="text-sm font-semibold text-indigo-700">AKADEMIK</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Daftar Mata Kuliah</h1>
-        <p className="mt-2 text-sm text-slate-500">Mata kuliah semester ini.</p>
+    <>
+      {/* Content Header */}
+      <div className="content-header">
+        <div className="container-fluid">
+          <div className="row mb-2">
+            <div className="col-sm-6">
+              <h1 className="m-0 font-weight-bold">
+                <i className="fas fa-book-open mr-2 text-info" />
+                Daftar Mata Kuliah
+              </h1>
+            </div>
+            <div className="col-sm-6">
+              <ol className="breadcrumb float-sm-right">
+                <li className="breadcrumb-item">
+                  <Link href="/">Home</Link>
+                </li>
+                <li className="breadcrumb-item active">Mata Kuliah</li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="min-w-[600px] w-full text-left text-sm">
-            <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
-              <tr>
-                <th className="px-5 py-4">Kode MK</th>
-                <th className="px-5 py-4">Nama Mata Kuliah</th>
-                <th className="px-5 py-4">SKS</th>
-                <th className="px-5 py-4">Dosen Pengampu</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {courses.map((course) => (
-                <tr key={course.code} className="transition hover:bg-indigo-50">
-                  <td className="whitespace-nowrap px-5 py-4 font-medium text-slate-900">{course.code}</td>
-                  <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-900">{course.name}</td>
-                  <td className="px-5 py-4 text-slate-700">{course.sks} SKS</td>
-                  <td className="px-5 py-4 text-slate-700">{course.lecturer}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* Main Content */}
+      <section className="content">
+        <div className="container-fluid">
+          <div className="card card-info card-outline">
+            <div className="card-header">
+              <h3 className="card-title font-weight-bold">
+                <i className="fas fa-calendar-alt mr-1" />
+                Mata Kuliah Semester Berjalan
+              </h3>
+              <div className="card-tools">
+                <span className="badge badge-info">
+                  Total: {courses.length} Mata Kuliah
+                </span>
+              </div>
+            </div>
+
+            <div className="card-body p-0">
+              <div className="table-responsive">
+                <table className="table table-bordered table-striped table-hover mb-0">
+                  <thead className="thead-light">
+                    <tr>
+                      <th style={{ width: "120px" }}>Kode MK</th>
+                      <th>Nama Mata Kuliah</th>
+                      <th style={{ width: "100px" }} className="text-center">SKS</th>
+                      <th>Dosen Pengampu</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {courses.map((course) => (
+                      <tr key={course.code}>
+                        <td className="font-weight-bold text-info">{course.code}</td>
+                        <td className="font-weight-bold">{course.name}</td>
+                        <td className="text-center">
+                          <span className="badge badge-secondary px-2 py-1">
+                            {course.sks} SKS
+                          </span>
+                        </td>
+                        <td>{course.lecturer}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="card-footer text-muted text-sm">
+              <i className="fas fa-info-circle mr-1" />
+              Menampilkan {courses.length} mata kuliah aktif semester ini.
+            </div>
+          </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

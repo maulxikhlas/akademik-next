@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db";
+import bcrypt from "bcryptjs";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
 // GET: Daftar semua user (tanpa password)
 export async function GET() {
   try {
     const [rows] = await pool.execute<RowDataPacket[]>(
-      "SELECT id, username, nama, role FROM users ORDER BY id ASC"
+      "SELECT id, nama, email, role FROM users ORDER BY id ASC"
     );
     return NextResponse.json(rows);
   } catch (error) {
@@ -19,18 +20,20 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { username, password, nama, role } = body;
+    const { nama, email, password, role } = body;
 
-    if (!username || !password || !nama || !role) {
+    if (!nama || !email || !password || !role) {
       return NextResponse.json(
         { message: "Semua field wajib diisi" },
         { status: 400 }
       );
     }
 
+    const hashPassword = await bcrypt.hash(password, 12);
+
     const [result] = await pool.execute<ResultSetHeader>(
-      "INSERT INTO users (username, password, nama, role) VALUES (?, ?, ?, ?)",
-      [username.trim(), password, nama.trim(), role.trim()]
+      "INSERT INTO users (nama, email, password, role) VALUES (?, ?, ?, ?)",
+      [nama.trim(), email.trim(), hashPassword, role.trim()]
     );
 
     return NextResponse.json(
@@ -46,7 +49,7 @@ export async function POST(request: Request) {
       (error as { code: string }).code === "ER_DUP_ENTRY"
     ) {
       return NextResponse.json(
-        { message: "Username sudah digunakan, pilih username lain" },
+        { message: "Email sudah digunakan, pilih email lain" },
         { status: 409 }
       );
     }

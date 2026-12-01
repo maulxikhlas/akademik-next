@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db";
+import bcrypt from "bcryptjs";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
 // GET: Ambil satu user
@@ -14,7 +15,7 @@ export async function GET(
     }
 
     const [rows] = await pool.execute<RowDataPacket[]>(
-      "SELECT id, username, nama, role FROM users WHERE id = ?",
+      "SELECT id, nama, email, role FROM users WHERE id = ?",
       [id]
     );
 
@@ -41,11 +42,11 @@ export async function PUT(
     }
 
     const body = await request.json();
-    const { username, password, nama, role } = body;
+    const { email, password, nama, role } = body;
 
-    if (!username || !nama || !role) {
+    if (!email || !nama || !role) {
       return NextResponse.json(
-        { message: "Username, nama, dan role wajib diisi" },
+        { message: "Email, nama, dan role wajib diisi" },
         { status: 400 }
       );
     }
@@ -53,17 +54,18 @@ export async function PUT(
     let result: ResultSetHeader;
 
     if (password && password.trim() !== "") {
-      // Update termasuk password
+      // Update termasuk password (hash dengan bcryptjs 12 rounds)
+      const hashPassword = await bcrypt.hash(password, 12);
       const [res] = await pool.execute<ResultSetHeader>(
-        "UPDATE users SET username = ?, password = ?, nama = ?, role = ? WHERE id = ?",
-        [username.trim(), password, nama.trim(), role.trim(), id]
+        "UPDATE users SET nama = ?, email = ?, password = ?, role = ? WHERE id = ?",
+        [nama.trim(), email.trim(), hashPassword, role.trim(), id]
       );
       result = res;
     } else {
       // Update tanpa ubah password
       const [res] = await pool.execute<ResultSetHeader>(
-        "UPDATE users SET username = ?, nama = ?, role = ? WHERE id = ?",
-        [username.trim(), nama.trim(), role.trim(), id]
+        "UPDATE users SET nama = ?, email = ?, role = ? WHERE id = ?",
+        [nama.trim(), email.trim(), role.trim(), id]
       );
       result = res;
     }
@@ -82,7 +84,7 @@ export async function PUT(
       (error as { code: string }).code === "ER_DUP_ENTRY"
     ) {
       return NextResponse.json(
-        { message: "Username sudah digunakan, pilih username lain" },
+        { message: "Email sudah digunakan, pilih email lain" },
         { status: 409 }
       );
     }

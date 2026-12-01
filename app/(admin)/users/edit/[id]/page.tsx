@@ -11,7 +11,7 @@ export default function EditUserPage({
 }) {
   const router = useRouter();
   const [form, setForm] = useState({
-    username: "",
+    email: "",
     password: "",
     nama: "",
     role: "user",
@@ -28,7 +28,7 @@ export default function EditUserPage({
         .then((data) => {
           if (data && data.id) {
             setForm({
-              username: data.username,
+              email: data.email,
               password: "",
               nama: data.nama,
               role: data.role,
@@ -118,12 +118,12 @@ export default function EditUserPage({
                 <form onSubmit={handleSubmit}>
                   <div className="card-body">
                     <div className="form-group">
-                      <label>Username</label>
+                      <label>Email</label>
                       <input
-                        type="text"
+                        type="email"
                         className="form-control"
-                        value={form.username}
-                        onChange={(e) => setForm({ ...form, username: e.target.value })}
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
                         required
                       />
                     </div>

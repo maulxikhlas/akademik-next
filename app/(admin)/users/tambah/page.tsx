@@ -7,7 +7,7 @@ import Link from "next/link";
 export default function TambahUserPage() {
   const router = useRouter();
   const [form, setForm] = useState({
-    username: "",
+    email: "",
     password: "",
     nama: "",
     role: "user",
@@ -92,13 +92,13 @@ export default function TambahUserPage() {
                 <form onSubmit={handleSubmit}>
                   <div className="card-body">
                     <div className="form-group">
-                      <label>Username</label>
+                      <label>Email</label>
                       <input
-                        type="text"
+                        type="email"
                         className="form-control"
-                        placeholder="Masukkan username unik"
-                        value={form.username}
-                        onChange={(e) => setForm({ ...form, username: e.target.value })}
+                        placeholder="Masukkan email unik"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
                         required
                       />
                     </div>

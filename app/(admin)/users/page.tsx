@@ -6,7 +6,7 @@ import Link from "next/link";
 
 type User = {
   id: number;
-  username: string;
+  email: string;
   nama: string;
   role: string;
 };
@@ -138,7 +138,7 @@ export default function UsersPage() {
                   <thead className="thead-light">
                     <tr>
                       <th style={{ width: "60px" }} className="text-center">No</th>
-                      <th>Username</th>
+                      <th>Email</th>
                       <th>Nama Lengkap</th>
                       <th style={{ width: "120px" }} className="text-center">Role</th>
                       <th style={{ width: "160px" }} className="text-center">Aksi</th>
@@ -162,7 +162,7 @@ export default function UsersPage() {
                       users.map((u, i) => (
                         <tr key={u.id}>
                           <td className="text-center">{i + 1}</td>
-                          <td className="font-weight-bold">{u.username}</td>
+                          <td className="font-weight-bold">{u.email}</td>
                           <td>{u.nama}</td>
                           <td className="text-center">
                             <span

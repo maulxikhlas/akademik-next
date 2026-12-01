@@ -51,94 +51,10 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Semua halaman lain: layout lengkap AdminLTE
+  // Semua halaman lain: layout lengkap AdminLTE (tanpa navbar atas)
   return (
     <div className="wrapper" style={{ minHeight: "100vh" }}>
-      {/* 1. Navbar Atas */}
-      <nav className="main-header navbar navbar-expand navbar-white navbar-light">
-        <ul className="navbar-nav">
-          <li className="nav-item">
-            <a className="nav-link" data-widget="pushmenu" href="#" role="button">
-              <i className="fas fa-bars" />
-            </a>
-          </li>
-          <li className="nav-item d-none d-sm-inline-block">
-            <Link
-              href="/"
-              className={`nav-link ${pathname === "/" ? "active-top" : ""}`}
-            >
-              Home
-            </Link>
-          </li>
-          <li className="nav-item d-none d-sm-inline-block">
-            <Link
-              href="/dashboard"
-              className={`nav-link ${pathname === "/dashboard" ? "active-top" : ""}`}
-            >
-              Dashboard
-            </Link>
-          </li>
-          <li className="nav-item d-none d-sm-inline-block">
-            <Link
-              href="/mahasiswa"
-              className={`nav-link ${pathname === "/mahasiswa" ? "active-top" : ""}`}
-            >
-              Mahasiswa
-            </Link>
-          </li>
-          <li className="nav-item d-none d-sm-inline-block">
-            <Link
-              href="/prodi"
-              className={`nav-link ${pathname === "/prodi" ? "active-top" : ""}`}
-            >
-              Prodi
-            </Link>
-          </li>
-          <li className="nav-item d-none d-sm-inline-block">
-            <Link
-              href="/nilai"
-              className={`nav-link ${pathname === "/nilai" ? "active-top" : ""}`}
-            >
-              Nilai
-            </Link>
-          </li>
-        </ul>
-
-        <ul className="navbar-nav ml-auto">
-          {user ? (
-            <>
-              <li className="nav-item d-flex align-items-center">
-                <span className="nav-link font-weight-bold">
-                  <i
-                    className="fas fa-user-circle mr-2"
-                    style={{ color: "var(--color-court-blue)" }}
-                  />
-                  {user.nama} ({user.role})
-                </span>
-              </li>
-              <li className="nav-item d-flex align-items-center">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-danger ml-2"
-                  onClick={handleLogout}
-                >
-                  <i className="fas fa-sign-out-alt mr-1" />
-                  Logout
-                </button>
-              </li>
-            </>
-          ) : (
-            <li className="nav-item d-flex align-items-center">
-              <Link href="/login" className="btn btn-sm btn-accent">
-                <i className="fas fa-sign-in-alt mr-1" />
-                Login
-              </Link>
-            </li>
-          )}
-        </ul>
-      </nav>
-
-      {/* 2. Sidebar Kiri */}
+      {/* Sidebar Kiri */}
       <aside className="main-sidebar sidebar-dark-primary elevation-4">
         <Link href="/" className="brand-link">
           <i
@@ -256,7 +172,7 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* 3. Area Konten */}
-      <div className="content-wrapper" style={{ minHeight: "calc(100vh - 114px)" }}>
+      <div className="content-wrapper" style={{ minHeight: "calc(100vh - 57px)" }}>
         {children}
       </div>
 

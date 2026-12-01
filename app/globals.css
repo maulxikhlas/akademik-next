@@ -38,39 +38,7 @@ h4,
 }
 
 /* ===========================
-   1. HEADER ATAS (.main-header)
-   Putih tipis dengan garis bawah
-   =========================== */
-.main-header.navbar {
-  background-color: var(--color-surface) !important;
-  border-bottom: 1px solid var(--color-border) !important;
-  min-height: 56px;
-  box-shadow: none;
-}
-
-.main-header .nav-link {
-  color: var(--color-ink-muted) !important;
-  font-weight: 600;
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--radius-control);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.main-header .nav-link:hover,
-.main-header .nav-link:focus-visible {
-  color: var(--color-court-blue) !important;
-  background-color: var(--color-court-blue-tint);
-}
-
-.main-header .nav-link.active-top {
-  color: var(--color-court-blue) !important;
-  background-color: var(--color-court-blue-tint);
-}
-
-/* ===========================
-   2. SIDEBAR KIRI (.main-sidebar)
+   1. SIDEBAR KIRI (.main-sidebar)
    Court Blue #1C3F8F + Aktif Bright Yellow #DCF23C
    =========================== */
 .main-sidebar {
@@ -166,6 +134,8 @@ h4,
    =========================== */
 .content-wrapper {
   background-color: var(--color-bg) !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
 .content-header h1 {
@@ -334,8 +304,7 @@ h4,
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .nav-sidebar .nav-link,
-  .main-header .nav-link {
+  .nav-sidebar .nav-link {
     transition: none !important;
   }
   .btn:hover:not(:disabled) {

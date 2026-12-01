@@ -135,7 +135,10 @@ export default function MahasiswaPage() {
           <div className="row mb-2">
             <div className="col-sm-6">
               <h1 className="m-0 font-weight-bold">
-                <i className="fas fa-user-graduate mr-2 text-primary" />
+                <i
+                  className="fas fa-user-graduate mr-2"
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 Manajemen Data Mahasiswa
               </h1>
             </div>
@@ -170,10 +173,13 @@ export default function MahasiswaPage() {
           )}
 
           {/* Form Card */}
-          <div className={`card ${editId ? "card-warning" : "card-primary"}`}>
+          <div className="card card-outline card-primary">
             <div className="card-header">
               <h3 className="card-title font-weight-bold">
-                <i className={`fas fa-${editId ? "edit" : "plus-circle"} mr-1`} />
+                <i
+                  className={`fas fa-${editId ? "edit" : "plus-circle"} mr-1`}
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 {editId ? "Edit Data Mahasiswa" : "Tambah Mahasiswa Baru"}
               </h3>
             </div>
@@ -236,10 +242,7 @@ export default function MahasiswaPage() {
               </div>
 
               <div className="card-footer">
-                <button
-                  type="submit"
-                  className={`btn ${editId ? "btn-warning" : "btn-primary"} mr-2`}
-                >
+                <button type="submit" className="btn btn-primary mr-2">
                   <i className="fas fa-save mr-1" />
                   {editId ? "Update Data" : "Simpan Data"}
                 </button>
@@ -247,7 +250,7 @@ export default function MahasiswaPage() {
                 {editId && (
                   <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-outline-primary"
                     onClick={() => {
                       setForm(initialForm);
                       setEditId(null);
@@ -269,7 +272,7 @@ export default function MahasiswaPage() {
                 Daftar Mahasiswa Terdaftar
               </h3>
               <div className="card-tools">
-                <span className="badge badge-primary">
+                <span className="badge badge-neutral-blue px-2 py-1">
                   Total: {data.length} Mahasiswa
                 </span>
               </div>
@@ -285,7 +288,9 @@ export default function MahasiswaPage() {
                       <th>Nama Lengkap</th>
                       <th>Program Studi</th>
                       <th>Email</th>
-                      <th style={{ width: "160px" }} className="text-center">Aksi</th>
+                      <th style={{ width: "170px", whiteSpace: "nowrap" }} className="text-center">
+                        Aksi
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -309,24 +314,33 @@ export default function MahasiswaPage() {
                           <td className="font-weight-bold">{item.nim}</td>
                           <td>{item.nama}</td>
                           <td>
-                            <span className="badge badge-info">{item.prodi}</span>
+                            <span className="badge badge-neutral-blue px-2 py-1">
+                              {item.prodi}
+                            </span>
                           </td>
                           <td>{item.email}</td>
                           <td className="text-center">
-                            <button
-                              onClick={() => handleEdit(item)}
-                              className="btn btn-warning btn-sm mr-1"
-                              title="Edit Mahasiswa"
+                            <div
+                              className="d-flex justify-content-center align-items-center flex-nowrap"
+                              style={{ gap: "0.35rem" }}
                             >
-                              <i className="fas fa-edit mr-1" /> Edit
-                            </button>
-                            <button
-                              onClick={() => handleDelete(item.id, item.nama)}
-                              className="btn btn-danger btn-sm"
-                              title="Hapus Mahasiswa"
-                            >
-                              <i className="fas fa-trash mr-1" /> Hapus
-                            </button>
+                              <button
+                                type="button"
+                                onClick={() => handleEdit(item)}
+                                className="btn btn-outline-primary btn-sm"
+                                title="Edit Mahasiswa"
+                              >
+                                <i className="fas fa-edit mr-1" /> Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(item.id, item.nama)}
+                                className="btn btn-danger btn-sm"
+                                title="Hapus Mahasiswa"
+                              >
+                                <i className="fas fa-trash mr-1" /> Hapus
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))

@@ -135,7 +135,10 @@ export default function ProdiPage() {
           <div className="row mb-2">
             <div className="col-sm-6">
               <h1 className="m-0 font-weight-bold">
-                <i className="fas fa-university mr-2 text-success" />
+                <i
+                  className="fas fa-university mr-2"
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 Manajemen Data Program Studi
               </h1>
             </div>
@@ -170,10 +173,13 @@ export default function ProdiPage() {
           )}
 
           {/* Form Card */}
-          <div className={`card ${editId ? "card-warning" : "card-success"}`}>
+          <div className="card card-outline card-primary">
             <div className="card-header">
               <h3 className="card-title font-weight-bold">
-                <i className={`fas fa-${editId ? "edit" : "plus-circle"} mr-1`} />
+                <i
+                  className={`fas fa-${editId ? "edit" : "plus-circle"} mr-1`}
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 {editId ? "Edit Program Studi" : "Tambah Program Studi Baru"}
               </h3>
             </div>
@@ -236,10 +242,7 @@ export default function ProdiPage() {
               </div>
 
               <div className="card-footer">
-                <button
-                  type="submit"
-                  className={`btn ${editId ? "btn-warning" : "btn-success"} mr-2`}
-                >
+                <button type="submit" className="btn btn-primary mr-2">
                   <i className="fas fa-save mr-1" />
                   {editId ? "Update Data" : "Simpan Data"}
                 </button>
@@ -247,7 +250,7 @@ export default function ProdiPage() {
                 {editId && (
                   <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-outline-primary"
                     onClick={() => {
                       setForm(initialForm);
                       setEditId(null);
@@ -262,14 +265,14 @@ export default function ProdiPage() {
           </div>
 
           {/* Table Card */}
-          <div className="card card-outline card-success">
+          <div className="card card-outline card-primary">
             <div className="card-header">
               <h3 className="card-title font-weight-bold">
                 <i className="fas fa-list mr-1" />
                 Daftar Program Studi
               </h3>
               <div className="card-tools">
-                <span className="badge badge-success">
+                <span className="badge badge-neutral-blue px-2 py-1">
                   Total: {data.length} Prodi
                 </span>
               </div>
@@ -285,7 +288,9 @@ export default function ProdiPage() {
                       <th>Nama Program Studi</th>
                       <th style={{ width: "100px" }} className="text-center">Jenjang</th>
                       <th>Deskripsi</th>
-                      <th style={{ width: "160px" }} className="text-center">Aksi</th>
+                      <th style={{ width: "170px", whiteSpace: "nowrap" }} className="text-center">
+                        Aksi
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -306,29 +311,41 @@ export default function ProdiPage() {
                       data.map((item, index) => (
                         <tr key={item.id}>
                           <td className="text-center">{index + 1}</td>
-                          <td className="font-weight-bold text-primary">{item.kode}</td>
+                          <td
+                            className="font-weight-bold"
+                            style={{ color: "var(--color-court-blue)" }}
+                          >
+                            {item.kode}
+                          </td>
                           <td>{item.nama_prodi}</td>
                           <td className="text-center">
-                            <span className="badge badge-success px-2 py-1">
+                            <span className="badge badge-neutral-blue px-2 py-1">
                               {item.jenjang}
                             </span>
                           </td>
                           <td className="text-muted">{item.deskripsi || "-"}</td>
                           <td className="text-center">
-                            <button
-                              onClick={() => handleEdit(item)}
-                              className="btn btn-warning btn-sm mr-1"
-                              title="Edit Prodi"
+                            <div
+                              className="d-flex justify-content-center align-items-center flex-nowrap"
+                              style={{ gap: "0.35rem" }}
                             >
-                              <i className="fas fa-edit mr-1" /> Edit
-                            </button>
-                            <button
-                              onClick={() => handleDelete(item.id, item.nama_prodi)}
-                              className="btn btn-danger btn-sm"
-                              title="Hapus Prodi"
-                            >
-                              <i className="fas fa-trash mr-1" /> Hapus
-                            </button>
+                              <button
+                                type="button"
+                                onClick={() => handleEdit(item)}
+                                className="btn btn-outline-primary btn-sm"
+                                title="Edit Prodi"
+                              >
+                                <i className="fas fa-edit mr-1" /> Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(item.id, item.nama_prodi)}
+                                className="btn btn-danger btn-sm"
+                                title="Hapus Prodi"
+                              >
+                                <i className="fas fa-trash mr-1" /> Hapus
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))

@@ -77,7 +77,10 @@ export default function NilaiPage() {
           <div className="row mb-2">
             <div className="col-sm-6">
               <h1 className="m-0 font-weight-bold">
-                <i className="fas fa-clipboard-list mr-2 text-warning" />
+                <i
+                  className="fas fa-clipboard-list mr-2"
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 Data Nilai Mahasiswa
               </h1>
             </div>
@@ -96,14 +99,17 @@ export default function NilaiPage() {
       {/* Main Content */}
       <section className="content">
         <div className="container-fluid">
-          <div className="card card-warning card-outline">
+          <div className="card card-primary card-outline">
             <div className="card-header">
               <h3 className="card-title font-weight-bold">
-                <i className="fas fa-calculator mr-1" />
+                <i
+                  className="fas fa-calculator mr-1"
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 Rekapitulasi Nilai Akhir Mahasiswa
               </h3>
               <div className="card-tools">
-                <span className="badge badge-warning">
+                <span className="badge badge-neutral-blue px-2 py-1">
                   Total: {daftarNilai.length} Mahasiswa
                 </span>
               </div>

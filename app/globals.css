@@ -1,8 +1,344 @@
+:root {
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-court-blue: #1c3f8f;
+  --color-court-blue-hover: #163273;
+  --color-court-blue-tint: #eef2fa;
+  --color-accent: #dcf23c;
+  --color-accent-hover: #cfe628;
+  --color-accent-border: #c5db26;
+  --color-on-accent: #111111;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-border: #e2e8f0;
+  --color-border-input: #cbd5e1;
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+
 html {
   scrollbar-gutter: stable;
 }
 
-/* Sembunyikan navbar atas (menu sudah ada di sidebar) */
-.main-header {
-  display: none !important;
+body {
+  font-family: var(--font-source-sans), "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+.content-header h1,
+.card-title,
+.brand-text,
+.login-logo {
+  font-family: var(--font-heading), var(--font-source-sans), sans-serif;
+}
+
+/* ===========================
+   1. HEADER ATAS (.main-header)
+   Putih tipis dengan garis bawah
+   =========================== */
+.main-header.navbar {
+  background-color: var(--color-surface) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  min-height: 56px;
+  box-shadow: none;
+}
+
+.main-header .nav-link {
+  color: var(--color-ink-muted) !important;
+  font-weight: 600;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-control);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.main-header .nav-link:hover,
+.main-header .nav-link:focus-visible {
+  color: var(--color-court-blue) !important;
+  background-color: var(--color-court-blue-tint);
+}
+
+.main-header .nav-link.active-top {
+  color: var(--color-court-blue) !important;
+  background-color: var(--color-court-blue-tint);
+}
+
+/* ===========================
+   2. SIDEBAR KIRI (.main-sidebar)
+   Court Blue #1C3F8F + Aktif Bright Yellow #DCF23C
+   =========================== */
+.main-sidebar {
+  background-color: var(--color-court-blue) !important;
+  box-shadow: 2px 0 12px rgba(17, 24, 39, 0.08) !important;
+}
+
+.main-sidebar .brand-link {
+  background-color: var(--color-court-blue) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.main-sidebar .brand-link .brand-text {
+  color: #ffffff !important;
+  letter-spacing: -0.01em;
+}
+
+.main-sidebar .user-panel {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.main-sidebar .user-panel .info span {
+  color: #ffffff !important;
+}
+
+.main-sidebar .user-panel .info small {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.nav-sidebar .nav-item {
+  margin-bottom: 4px;
+}
+
+.nav-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  border-radius: var(--radius-control) !important;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-sidebar .nav-link .nav-icon {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.nav-sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.nav-sidebar .nav-link:hover .nav-icon {
+  color: #ffffff !important;
+}
+
+.nav-sidebar .nav-link.active {
+  background-color: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.nav-sidebar .nav-link.active .nav-icon,
+.nav-sidebar .nav-link.active p {
+  color: var(--color-on-accent) !important;
+}
+
+.nav-sidebar .nav-link.nav-logout {
+  color: #fecaca !important;
+}
+
+.nav-sidebar .nav-link.nav-logout .nav-icon {
+  color: #fecaca !important;
+}
+
+.nav-sidebar .nav-link.nav-logout:hover {
+  background-color: rgba(185, 28, 28, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.nav-sidebar .nav-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ===========================
+   3. KONTEN & FOOTER
+   =========================== */
+.content-wrapper {
+  background-color: var(--color-bg) !important;
+}
+
+.content-header h1 {
+  color: var(--color-court-blue);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.main-footer {
+  background-color: var(--color-surface) !important;
+  border-top: 1px solid var(--color-border) !important;
+  color: var(--color-ink-muted) !important;
+  font-size: 0.875rem;
+}
+
+/* ===========================
+   4. KARTU, TABEL & FORM
+   =========================== */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04) !important;
+}
+
+.card-outline.card-primary {
+  border-top: 3px solid var(--color-court-blue) !important;
+}
+
+.card-header {
+  background-color: var(--color-surface) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 0.9rem 1.25rem;
+}
+
+.card-title {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.table {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  background-color: #f8fafc !important;
+  color: var(--color-court-blue) !important;
+  border-bottom: 2px solid var(--color-border) !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--color-court-blue-tint) !important;
+}
+
+.form-control {
+  min-height: 42px;
+  border-radius: var(--radius-control);
+  border-color: var(--color-border-input);
+  color: var(--color-ink);
+}
+
+.form-control:focus {
+  border-color: var(--color-court-blue);
+  box-shadow: 0 0 0 3px rgba(28, 63, 143, 0.18);
+}
+
+/* ===========================
+   5. TOMBOL & STATE WAJIB
+   =========================== */
+.btn {
+  min-height: 40px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-court-blue) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tombol Aksen 10% (Bright Yellow + teks gelap #111111) */
+.btn-accent {
+  background-color: var(--color-accent) !important;
+  border: 1px solid var(--color-accent-border) !important;
+  color: var(--color-on-accent) !important;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--color-accent-hover) !important;
+  color: var(--color-on-accent) !important;
+}
+
+.btn-accent:focus-visible {
+  outline: 3px solid var(--color-on-accent) !important;
+}
+
+/* Tombol Primer (Court Blue + teks putih) */
+.btn-primary {
+  background-color: var(--color-court-blue) !important;
+  border-color: var(--color-court-blue) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-court-blue-hover) !important;
+  border-color: var(--color-court-blue-hover) !important;
+  color: #ffffff !important;
+}
+
+/* Tombol Outline Primer / Sekunder */
+.btn-outline-primary {
+  color: var(--color-court-blue) !important;
+  border-color: var(--color-court-blue) !important;
+  background-color: var(--color-surface) !important;
+}
+
+.btn-outline-primary:hover:not(:disabled) {
+  background-color: var(--color-court-blue-tint) !important;
+  color: var(--color-court-blue) !important;
+}
+
+/* Badge Aksen Kuning */
+.badge-accent {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+.badge-court-blue {
+  background-color: var(--color-court-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .nav-sidebar .nav-link,
+  .main-header .nav-link {
+    transition: none !important;
+  }
+  .btn:hover:not(:disabled) {
+    transform: none !important;
+  }
 }

@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { Source_Sans_3 } from "next/font/google";
+import { Plus_Jakarta_Sans, Source_Sans_3 } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import AdminLTELayout from "@/components/AdminLTELayout";
 
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["300", "400", "600", "700"],
   variable: "--font-source-sans",
-  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-heading",
 });
 
 export const metadata: Metadata = {
@@ -22,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={sourceSans.variable}>
+    <html lang="id" className={`${sourceSans.variable} ${plusJakarta.variable}`}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,12 +47,10 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css"
         />
       </head>
-      <body
-        className={`${sourceSans.className} hold-transition sidebar-mini layout-fixed`}
-      >
+      <body className="hold-transition sidebar-mini layout-fixed">
         <AdminLTELayout>{children}</AdminLTELayout>
 
-        {/* jQuery, Bootstrap 4, AdminLTE 3 Scripts */}
+        {/* jQuery, Bootstrap 4, AdminLTE 3 Scripts dengan strategy="afterInteractive" */}
         <Script
           src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"
           strategy="afterInteractive"

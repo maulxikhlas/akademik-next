@@ -3,7 +3,6 @@ import pool from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
-const VALID_JURUSAN = ["Pendidikan Teknik Informatika", "Sistem Informasi"];
 const VALID_HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
 export async function GET() {
@@ -43,7 +42,11 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!VALID_JURUSAN.includes(jurusan)) {
+    const [prodiRows] = await pool.execute<RowDataPacket[]>(
+      "SELECT id FROM prodi WHERE nama_prodi = ? LIMIT 1",
+      [jurusan]
+    );
+    if (prodiRows.length === 0) {
       return NextResponse.json({ message: "Jurusan tidak valid" }, { status: 400 });
     }
 

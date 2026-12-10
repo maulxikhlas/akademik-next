@@ -1,10 +1,19 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
+import pool from "@/lib/db";
 import SimpleCrudPage from "@/components/SimpleCrudPage";
+import type { RowDataPacket } from "mysql2";
+
+type ProdiRow = RowDataPacket & { nama_prodi: string };
 
 export default async function JadwalPage() {
   const session = await getSession();
   if (!session) redirect("/login");
+
+  const [prodiRows] = await pool.execute<ProdiRow[]>(
+    "SELECT nama_prodi FROM prodi ORDER BY nama_prodi ASC"
+  );
+  const jurusanOptions = prodiRows.map((row) => row.nama_prodi);
 
   return (
     <SimpleCrudPage
@@ -19,7 +28,7 @@ export default async function JadwalPage() {
           name: "jurusan",
           label: "Jurusan",
           type: "select",
-          options: ["Pendidikan Teknik Informatika", "Sistem Informasi"],
+          options: jurusanOptions,
           colClass: "col-md-6",
         },
         {
@@ -45,7 +54,7 @@ export default async function JadwalPage() {
         },
       ]}
       columns={[
-        { key: "jurusan", label: "Jurusan", isBadge: true },
+        { key: "jurusan", label: "Jurusan" },
         { key: "kode_mk", label: "Kode MK", isBold: true },
         { key: "hari", label: "Hari" },
         { key: "jam", label: "Jam" },

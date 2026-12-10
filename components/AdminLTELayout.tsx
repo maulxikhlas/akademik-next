@@ -127,13 +127,55 @@ function AdminLTEContent({ children }: { children: React.ReactNode }) {
 
               <li className="nav-item">
                 <Link
-                  href="/users"
-                  className={`nav-link ${pathname.startsWith("/users") ? "active" : ""}`}
+                  href="/dosen"
+                  className={`nav-link ${pathname === "/dosen" ? "active" : ""}`}
                 >
-                  <i className="nav-icon fas fa-users" />
-                  <p>Data User</p>
+                  <i className="nav-icon fas fa-chalkboard-teacher" />
+                  <p>Dosen</p>
                 </Link>
               </li>
+
+              <li className="nav-item">
+                <Link
+                  href="/matakuliah"
+                  className={`nav-link ${pathname === "/matakuliah" ? "active" : ""}`}
+                >
+                  <i className="nav-icon fas fa-book" />
+                  <p>Matakuliah</p>
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link
+                  href="/jadwal"
+                  className={`nav-link ${pathname === "/jadwal" ? "active" : ""}`}
+                >
+                  <i className="nav-icon fas fa-calendar-alt" />
+                  <p>Jadwal</p>
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link
+                  href="/laporan"
+                  className={`nav-link ${pathname === "/laporan" ? "active" : ""}`}
+                >
+                  <i className="nav-icon fas fa-chart-bar" />
+                  <p>Laporan</p>
+                </Link>
+              </li>
+
+              {user?.role === "admin" && (
+                <li className="nav-item">
+                  <Link
+                    href="/users"
+                    className={`nav-link ${pathname.startsWith("/users") ? "active" : ""}`}
+                  >
+                    <i className="nav-icon fas fa-users" />
+                    <p>Data User</p>
+                  </Link>
+                </li>
+              )}
 
               {user ? (
                 <li

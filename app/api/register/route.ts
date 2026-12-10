@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db";
 import bcrypt from "bcryptjs";
+import type { RowDataPacket } from "mysql2";
 
 export async function POST(request: Request) {
   try {
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const [rows]: any = await pool.execute(
+    const [rows] = await pool.execute<RowDataPacket[]>(
       "SELECT id FROM users WHERE email = ?",
       [email]
     );

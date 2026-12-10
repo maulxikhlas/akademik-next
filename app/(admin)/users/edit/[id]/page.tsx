@@ -76,7 +76,10 @@ export default function EditUserPage({
           <div className="row mb-2">
             <div className="col-sm-6">
               <h1 className="m-0 font-weight-bold">
-                <i className="fas fa-user-edit mr-2 text-warning" />
+                <i
+                  className="fas fa-user-edit mr-2"
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 Edit Data User
               </h1>
             </div>
@@ -108,10 +111,14 @@ export default function EditUserPage({
                 </div>
               )}
 
-              <div className="card card-warning card-outline">
+              <div className="card card-primary card-outline">
                 <div className="card-header">
                   <h3 className="card-title font-weight-bold">
-                    <i className="fas fa-edit mr-1" /> Form Perubahan Data Pengguna
+                    <i
+                      className="fas fa-edit mr-1"
+                      style={{ color: "var(--color-court-blue)" }}
+                    />{" "}
+                    Form Perubahan Data Pengguna
                   </h3>
                 </div>
 
@@ -172,7 +179,7 @@ export default function EditUserPage({
                   <div className="card-footer">
                     <button
                       type="submit"
-                      className="btn btn-warning mr-2"
+                      className="btn btn-primary mr-2"
                       disabled={loading}
                     >
                       <i className="fas fa-save mr-1" />
@@ -180,7 +187,7 @@ export default function EditUserPage({
                     </button>
                     <button
                       type="button"
-                      className="btn btn-secondary"
+                      className="btn btn-outline-primary"
                       onClick={() => router.push("/users")}
                     >
                       <i className="fas fa-arrow-left mr-1" /> Batal

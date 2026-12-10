@@ -50,7 +50,10 @@ export default function TambahUserPage() {
           <div className="row mb-2">
             <div className="col-sm-6">
               <h1 className="m-0 font-weight-bold">
-                <i className="fas fa-user-plus mr-2 text-primary" />
+                <i
+                  className="fas fa-user-plus mr-2"
+                  style={{ color: "var(--color-court-blue)" }}
+                />
                 Tambah User Pengguna
               </h1>
             </div>
@@ -152,7 +155,7 @@ export default function TambahUserPage() {
                     </button>
                     <button
                       type="button"
-                      className="btn btn-secondary"
+                      className="btn btn-outline-primary"
                       onClick={() => router.push("/users")}
                     >
                       <i className="fas fa-arrow-left mr-1" /> Batal

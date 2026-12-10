@@ -1,13 +1,37 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db";
 import bcrypt from "bcryptjs";
+import { getSession } from "@/lib/auth";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
-// GET: Ambil satu user
+const VALID_ROLES = ["admin", "user"];
+
+async function requireAdmin() {
+  const session = await getSession();
+  if (!session) {
+    return {
+      error: NextResponse.json({ message: "Unauthorized" }, { status: 401 }),
+    };
+  }
+  if (session.role !== "admin") {
+    return {
+      error: NextResponse.json(
+        { message: "Hanya admin yang boleh mengelola user" },
+        { status: 403 }
+      ),
+    };
+  }
+  return { session };
+}
+
+// GET: Ambil satu user (tanpa password)
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdmin();
+  if ("error" in auth) return auth.error;
+
   try {
     const { id } = await params;
     if (!/^[1-9]\d*$/.test(id)) {
@@ -35,6 +59,9 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdmin();
+  if ("error" in auth) return auth.error;
+
   try {
     const { id } = await params;
     if (!/^[1-9]\d*$/.test(id)) {
@@ -51,21 +78,27 @@ export async function PUT(
       );
     }
 
+    const cleanRole = String(role).trim();
+    if (!VALID_ROLES.includes(cleanRole)) {
+      return NextResponse.json(
+        { message: "Role hanya boleh admin atau user" },
+        { status: 400 }
+      );
+    }
+
     let result: ResultSetHeader;
 
-    if (password && password.trim() !== "") {
-      // Update termasuk password (hash dengan bcryptjs 12 rounds)
-      const hashPassword = await bcrypt.hash(password, 12);
+    if (password && String(password).trim() !== "") {
+      const hashPassword = await bcrypt.hash(String(password), 12);
       const [res] = await pool.execute<ResultSetHeader>(
         "UPDATE users SET nama = ?, email = ?, password = ?, role = ? WHERE id = ?",
-        [nama.trim(), email.trim(), hashPassword, role.trim(), id]
+        [String(nama).trim(), String(email).trim(), hashPassword, cleanRole, id]
       );
       result = res;
     } else {
-      // Update tanpa ubah password
       const [res] = await pool.execute<ResultSetHeader>(
         "UPDATE users SET nama = ?, email = ?, role = ? WHERE id = ?",
-        [nama.trim(), email.trim(), role.trim(), id]
+        [String(nama).trim(), String(email).trim(), cleanRole, id]
       );
       result = res;
     }
@@ -97,10 +130,20 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdmin();
+  if ("error" in auth) return auth.error;
+
   try {
     const { id } = await params;
     if (!/^[1-9]\d*$/.test(id)) {
       return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
+    }
+
+    if (Number(id) === Number(auth.session.id)) {
+      return NextResponse.json(
+        { message: "Tidak bisa menghapus akun yang sedang digunakan" },
+        { status: 400 }
+      );
     }
 
     const [result] = await pool.execute<ResultSetHeader>(
@@ -118,4 +161,3 @@ export async function DELETE(
     return NextResponse.json({ message: "Gagal menghapus user" }, { status: 500 });
   }
 }
-

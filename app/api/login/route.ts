@@ -2,6 +2,15 @@ import { NextResponse } from "next/server";
 import pool from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { createSession } from "@/lib/auth";
+import type { RowDataPacket } from "mysql2";
+
+type UserRow = RowDataPacket & {
+  id: number;
+  nama: string;
+  email: string;
+  password: string;
+  role: string;
+};
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +24,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const [rows]: any = await pool.execute(
+    const [rows] = await pool.execute<UserRow[]>(
       `SELECT id, nama, email, password, role
        FROM users
        WHERE email = ?`,
@@ -30,7 +39,6 @@ export async function POST(request: Request) {
     }
 
     const user = rows[0];
-
     const passwordValid = await bcrypt.compare(password, user.password);
 
     if (!passwordValid) {
